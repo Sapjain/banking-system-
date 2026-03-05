@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register – SecureBank</title>
+    <meta name="description" content="Open a new SecureBank account in seconds." />
+    <link rel="stylesheet" href="/css/styles.css" />
+</head>
+
+<body class="auth-page">
+    <div id="toast-container" class="toast-container"></div>
+
+    <div class="auth-container fade-in">
+        <div class="auth-brand">
+            <div class="brand-icon">S</div>
+            <h1>SecureBank</h1>
+            <p>Open your account today</p>
+        </div>
+
+        <div class="auth-card">
+            <h2>Create account</h2>
+            <p class="subtitle">Get started with a $1,000 welcome balance</p>
+
+            <div class="security-banner">
+                🔒 Passwords are hashed with bcrypt · Never stored in plain text
+            </div>
+
+            <div id="alert-box" class="alert alert-error hidden"></div>
+
+            <form id="register-form" novalidate>
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Choose a username (3–30 chars)"
+                        autocomplete="username" required />
+                    <span class="input-hint">Letters, numbers, and underscores only</span>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Create a strong password"
+                        autocomplete="new-password" required />
+                    <span class="input-hint">Min 8 chars, include uppercase & number</span>
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" name="confirm-password"
+                        placeholder="Re-enter your password" autocomplete="new-password" required />
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" id="register-btn">
+                    Create Account
+                </button>
+            </form>
+
+            <div class="trust-badges">
+                <div class="trust-badge"><span>💰</span> $1,000 welcome bonus</div>
+                <div class="trust-badge"><span>🔑</span> Bcrypt hashed</div>
+                <div class="trust-badge"><span>⚡</span> Instant access</div>
+            </div>
+        </div>
+
+        <p style="text-align:center;margin-top:18px;font-size:13px;color:var(--color-text-muted)">
+            Already have an account? <a href="/login.html">Sign in</a>
+        </p>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/register.js"></script>
+</body>
+
+</html>

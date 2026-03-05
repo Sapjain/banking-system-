@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Account – SecureBank</title>
+    <meta name="description" content="View your SecureBank account details." />
+    <link rel="stylesheet" href="/css/styles.css" />
+</head>
+
+<body>
+    <div id="toast-container" class="toast-container"></div>
+    <div class="mobile-header">
+        <button class="hamburger" id="hamburger-btn">☰</button>
+        <strong>Account Details</strong>
+        <span></span>
+    </div>
+    <div class="app-wrapper">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon">S</div>
+                <div>
+                    <div class="logo-text">SecureBank</div>
+                    <div class="logo-sub">Digital Banking</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav" id="sidebar-nav">
+                <a class="nav-item" data-page="dashboard" href="/dashboard.html"><span class="nav-icon">🏠</span>
+                    Dashboard</a>
+                <a class="nav-item" data-page="account" href="/account.html"><span class="nav-icon">🏦</span>
+                    Account</a>
+                <a class="nav-item" data-page="transactions" href="/transactions.html"><span class="nav-icon">📋</span>
+                    Transactions</a>
+                <a class="nav-item" data-page="transfer" href="/transfer.html"><span class="nav-icon">💸</span>
+                    Transfer</a>
+                <span class="nav-label">Admin</span>
+                <a class="nav-item admin-link" data-page="admin" href="/admin.html" id="admin-nav-link"
+                    style="display:none"><span class="nav-icon">⚙️</span> Admin Panel</a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-pill" id="user-pill">
+                    <div class="user-avatar" id="nav-avatar">?</div>
+                    <div class="user-info">
+                        <div class="user-name" id="nav-username">Loading…</div>
+                        <div class="user-role" id="nav-role"></div>
+                    </div>
+                </div>
+                <button class="logout-btn" id="logout-btn">🚪 Sign Out</button>
+            </div>
+        </aside>
+
+        <main class="main-content fade-in">
+            <div class="page-header">
+                <div>
+                    <h1>Account Details</h1>
+                    <p>Your SecureBank account information</p>
+                </div>
+            </div>
+
+            <div class="card balance-card" style="margin-bottom:24px">
+                <div class="card-title">Available Balance</div>
+                <div class="balance-amount" id="balance-display">—</div>
+                <div class="balance-label">Available for transfers</div>
+            </div>
+
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-title" style="margin-bottom:12px">Account Number</div>
+                    <div class="account-number" id="acct-number">—</div>
+                    <p class="text-muted text-sm mt-4">Use this ID to receive transfers</p>
+                </div>
+                <div class="card">
+                    <div class="card-title" style="margin-bottom:12px">Account Holder</div>
+                    <div style="font-size:20px;font-weight:700" id="acct-username">—</div>
+                    <div id="acct-role" class="mt-4"></div>
+                </div>
+                <div class="card">
+                    <div class="card-title" style="margin-bottom:12px">Member Since</div>
+                    <div style="font-size:17px;font-weight:600" id="acct-created">—</div>
+                    <p class="text-muted text-sm mt-4">Account creation date</p>
+                </div>
+            </div>
+
+            <!-- Update username -->
+            <div class="card mt-8" style="margin-top:24px;max-width:460px">
+                <div class="card-title" style="margin-bottom:16px">Update Username</div>
+                <div id="update-alert" class="alert hidden"></div>
+                <form id="update-form">
+                    <div class="form-group">
+                        <label for="new-username">New Username</label>
+                        <input type="text" id="new-username" placeholder="Enter new username" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="update-btn">Save Changes</button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/account.js"></script>
+</body>
+
+</html>

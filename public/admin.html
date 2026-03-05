@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel – SecureBank</title>
+    <meta name="description" content="SecureBank administrator control panel." />
+    <link rel="stylesheet" href="/css/styles.css" />
+</head>
+
+<body>
+    <div id="toast-container" class="toast-container"></div>
+    <div class="mobile-header">
+        <button class="hamburger" id="hamburger-btn">☰</button>
+        <strong>Admin Panel</strong>
+        <span></span>
+    </div>
+    <div class="app-wrapper">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon">S</div>
+                <div>
+                    <div class="logo-text">SecureBank</div>
+                    <div class="logo-sub">Digital Banking</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav" id="sidebar-nav">
+                <a class="nav-item" data-page="dashboard" href="/dashboard.html"><span class="nav-icon">🏠</span>
+                    Dashboard</a>
+                <a class="nav-item" data-page="account" href="/account.html"><span class="nav-icon">🏦</span>
+                    Account</a>
+                <a class="nav-item" data-page="transactions" href="/transactions.html"><span class="nav-icon">📋</span>
+                    Transactions</a>
+                <a class="nav-item" data-page="transfer" href="/transfer.html"><span class="nav-icon">💸</span>
+                    Transfer</a>
+                <span class="nav-label">Admin</span>
+                <a class="nav-item admin-link" data-page="admin" href="/admin.html" id="admin-nav-link"
+                    style="display:none"><span class="nav-icon">⚙️</span> Admin Panel</a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-pill" id="user-pill">
+                    <div class="user-avatar" id="nav-avatar">?</div>
+                    <div class="user-info">
+                        <div class="user-name" id="nav-username">Loading…</div>
+                        <div class="user-role" id="nav-role"></div>
+                    </div>
+                </div>
+                <button class="logout-btn" id="logout-btn">🚪 Sign Out</button>
+            </div>
+        </aside>
+
+        <main class="main-content fade-in">
+            <div class="page-header">
+                <div>
+                    <h1>⚙️ Admin Panel</h1>
+                    <p>Platform management and user administration</p>
+                </div>
+                <span class="badge badge-admin" style="font-size:13px;padding:6px 14px">Administrator</span>
+            </div>
+
+            <!-- Stats -->
+            <div class="card-grid" style="margin-bottom:24px">
+                <div class="card stat-card">
+                    <div class="card-header"><span class="card-title">Total Users</span><span
+                            class="stat-icon">👥</span></div>
+                    <div class="stat-value" id="stat-users">—</div>
+                    <div class="stat-label">Registered accounts</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="card-header"><span class="card-title">Transactions</span><span
+                            class="stat-icon">🔄</span></div>
+                    <div class="stat-value" id="stat-tx">—</div>
+                    <div class="stat-label">All time</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="card-header"><span class="card-title">Total on Platform</span><span
+                            class="stat-icon">💰</span></div>
+                    <div class="stat-value" id="stat-balance">—</div>
+                    <div class="stat-label">Combined balance</div>
+                </div>
+            </div>
+
+            <!-- Users Table -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">User Management</span>
+                    <button class="btn btn-secondary btn-sm" id="admin-refresh-btn">🔄 Refresh</button>
+                </div>
+                <div id="users-content">
+                    <div class="skeleton skeleton-card"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Confirm Modal -->
+    <div id="modal-overlay"
+        style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:5000;align-items:center;justify-content:center">
+        <div
+            style="background:#fff;border-radius:var(--radius-lg);padding:32px;max-width:400px;width:90%;box-shadow:var(--shadow-lg)">
+            <h3 style="font-size:18px;font-weight:700;margin-bottom:8px">⚠️ Confirm Deletion</h3>
+            <p style="color:var(--color-text-muted);font-size:14px;margin-bottom:24px" id="modal-message">Are you sure?
+            </p>
+            <div style="display:flex;gap:12px">
+                <button class="btn btn-secondary" style="flex:1" id="modal-cancel-btn">Cancel</button>
+                <button class="btn btn-danger" style="flex:1" id="modal-confirm-btn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/admin.js"></script>
+
+</body>
+
+</html>

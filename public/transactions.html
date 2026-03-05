@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transactions – SecureBank</title>
+    <meta name="description" content="Your complete transaction history." />
+    <link rel="stylesheet" href="/css/styles.css" />
+</head>
+
+<body>
+    <div id="toast-container" class="toast-container"></div>
+    <div class="mobile-header">
+        <button class="hamburger" id="hamburger-btn">☰</button>
+        <strong>Transactions</strong>
+        <span></span>
+    </div>
+    <div class="app-wrapper">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon">S</div>
+                <div>
+                    <div class="logo-text">SecureBank</div>
+                    <div class="logo-sub">Digital Banking</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav" id="sidebar-nav">
+                <a class="nav-item" data-page="dashboard" href="/dashboard.html"><span class="nav-icon">🏠</span>
+                    Dashboard</a>
+                <a class="nav-item" data-page="account" href="/account.html"><span class="nav-icon">🏦</span>
+                    Account</a>
+                <a class="nav-item" data-page="transactions" href="/transactions.html"><span class="nav-icon">📋</span>
+                    Transactions</a>
+                <a class="nav-item" data-page="transfer" href="/transfer.html"><span class="nav-icon">💸</span>
+                    Transfer</a>
+                <span class="nav-label">Admin</span>
+                <a class="nav-item admin-link" data-page="admin" href="/admin.html" id="admin-nav-link"
+                    style="display:none"><span class="nav-icon">⚙️</span> Admin Panel</a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-pill" id="user-pill">
+                    <div class="user-avatar" id="nav-avatar">?</div>
+                    <div class="user-info">
+                        <div class="user-name" id="nav-username">Loading…</div>
+                        <div class="user-role" id="nav-role"></div>
+                    </div>
+                </div>
+                <button class="logout-btn" id="logout-btn">🚪 Sign Out</button>
+            </div>
+        </aside>
+
+        <main class="main-content fade-in">
+            <div class="page-header">
+                <div>
+                    <h1>Transaction History</h1>
+                    <p>All debits and credits on your account</p>
+                </div>
+                <a href="/transfer.html" class="btn btn-primary btn-sm">+ New Transfer</a>
+            </div>
+
+            <div class="card" id="tx-card">
+                <div id="tx-content">
+                    <div class="skeleton skeleton-card" style="margin-bottom:8px"></div>
+                    <div class="skeleton skeleton-card"></div>
+                </div>
+                <div class="pagination" id="pagination"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/transactions.js"></script>
+
+</body>
+
+</html>

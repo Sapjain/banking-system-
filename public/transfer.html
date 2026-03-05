@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transfer Funds – SecureBank</title>
+    <meta name="description" content="Securely transfer funds between accounts." />
+    <link rel="stylesheet" href="/css/styles.css" />
+</head>
+
+<body>
+    <div id="toast-container" class="toast-container"></div>
+    <div class="mobile-header">
+        <button class="hamburger" id="hamburger-btn">☰</button>
+        <strong>Transfer Funds</strong>
+        <span></span>
+    </div>
+    <div class="app-wrapper">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon">S</div>
+                <div>
+                    <div class="logo-text">SecureBank</div>
+                    <div class="logo-sub">Digital Banking</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav" id="sidebar-nav">
+                <a class="nav-item" data-page="dashboard" href="/dashboard.html"><span class="nav-icon">🏠</span>
+                    Dashboard</a>
+                <a class="nav-item" data-page="account" href="/account.html"><span class="nav-icon">🏦</span>
+                    Account</a>
+                <a class="nav-item" data-page="transactions" href="/transactions.html"><span class="nav-icon">📋</span>
+                    Transactions</a>
+                <a class="nav-item" data-page="transfer" href="/transfer.html"><span class="nav-icon">💸</span>
+                    Transfer</a>
+                <span class="nav-label">Admin</span>
+                <a class="nav-item admin-link" data-page="admin" href="/admin.html" id="admin-nav-link"
+                    style="display:none"><span class="nav-icon">⚙️</span> Admin Panel</a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-pill" id="user-pill">
+                    <div class="user-avatar" id="nav-avatar">?</div>
+                    <div class="user-info">
+                        <div class="user-name" id="nav-username">Loading…</div>
+                        <div class="user-role" id="nav-role"></div>
+                    </div>
+                </div>
+                <button class="logout-btn" id="logout-btn">🚪 Sign Out</button>
+            </div>
+        </aside>
+
+        <main class="main-content fade-in">
+            <div class="page-header">
+                <div>
+                    <h1>Transfer Funds</h1>
+                    <p>Send money to any SecureBank account</p>
+                </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start">
+                <!-- Transfer Form -->
+                <div class="card">
+                    <div class="card-title" style="margin-bottom:20px">Send Money</div>
+
+                    <div class="security-banner">
+                        🔒 All transfers are end-to-end secured and logged
+                    </div>
+
+                    <div id="alert-box" class="alert hidden"></div>
+
+                    <!-- Current balance -->
+                    <div
+                        style="background:var(--color-primary-light);border-radius:var(--radius-sm);padding:14px 16px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center">
+                        <span class="text-muted text-sm fw-600">Your Balance</span>
+                        <span style="font-size:18px;font-weight:700;color:var(--color-primary)"
+                            id="current-balance">—</span>
+                    </div>
+
+                    <form id="transfer-form" novalidate>
+                        <div class="form-group">
+                            <label for="to-account">Recipient Account Number</label>
+                            <input type="number" id="to-account" placeholder="e.g. 2" min="1" required />
+                            <span class="input-hint">Enter the destination 8-digit account number</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="amount">Amount (USD)</label>
+                            <input type="number" id="amount" placeholder="0.00" min="0.01" step="0.01" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="description">Description <span class="text-muted">(optional)</span></label>
+                            <input type="text" id="description" placeholder="e.g. Rent payment" maxlength="100" />
+                        </div>
+
+                        <div style="background:var(--color-bg);border-radius:var(--radius-sm);padding:14px;margin-bottom:20px"
+                            id="preview" class="hidden">
+                            <div class="card-title" style="margin-bottom:10px">Transfer Preview</div>
+                            <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+                                <span class="text-muted text-sm">To Account</span>
+                                <span class="fw-600" id="preview-account">—</span>
+                            </div>
+                            <div style="display:flex;justify-content:space-between">
+                                <span class="text-muted text-sm">Amount</span>
+                                <span class="fw-600 amount-debit" id="preview-amount">—</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full" id="transfer-btn">
+                            💸 Send Money
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Info Panel -->
+                <div>
+                    <div class="card" style="margin-bottom:16px">
+                        <div class="card-title" style="margin-bottom:12px">How it works</div>
+                        <div style="display:flex;flex-direction:column;gap:14px">
+                            <div style="display:flex;gap:12px;align-items:flex-start">
+                                <span style="font-size:20px">1️⃣</span>
+                                <div>
+                                    <div class="fw-600 text-sm">Enter recipient account</div>
+                                    <div class="text-muted text-xs">Find the account number in their Account Details
+                                        page</div>
+                                </div>
+                            </div>
+                            <div style="display:flex;gap:12px;align-items:flex-start">
+                                <span style="font-size:20px">2️⃣</span>
+                                <div>
+                                    <div class="fw-600 text-sm">Set amount</div>
+                                    <div class="text-muted text-xs">Minimum transfer is $0.01</div>
+                                </div>
+                            </div>
+                            <div style="display:flex;gap:12px;align-items:flex-start">
+                                <span style="font-size:20px">3️⃣</span>
+                                <div>
+                                    <div class="fw-600 text-sm">Confirm & send</div>
+                                    <div class="text-muted text-xs">Transfers are instant and irreversible</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title" style="margin-bottom:12px">Your Account</div>
+                        <div class="text-sm text-muted" style="margin-bottom:8px">Account Number:</div>
+                        <div class="account-number" id="my-account-number">—</div>
+                        <p class="text-muted text-xs" style="margin-top:10px">Share this to receive money</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/transfer.js"></script>
+
+    let myBalance = 0;
+    try {
+    const { account } = await API.get('/api/account');
+    myBalance = account.balance;
+    document.getElementById('current-balance').textContent = formatCurrency(account.balance);
+    document.getElementById('my-account-number').textContent = String(account.account_id).padStart(8, '0');
+    } catch (err) {
+    showToast(err.message, 'error');
+    }
+
+    // Live preview
+    const toInput = document.getElementById('to-account');
+    const amtInput = document.getElementById('amount');
+    const preview = document.getElementById('preview');
+
+    function updatePreview() {
+    const acc = toInput.value.trim();
+    const amt = parseFloat(amtInput.value);
+    if (acc && amt > 0) {
+    document.getElementById('preview-account').textContent = acc.padStart(8, '0');
+    document.getElementById('preview-amount').textContent = '-' + formatCurrency(amt);
+    preview.classList.remove('hidden');
+    } else {
+    preview.classList.add('hidden');
+    }
+    }
+    toInput.addEventListener('input', updatePreview);
+    amtInput.addEventListener('input', updatePreview);
+
+    document.getElementById('transfer-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearAlert('alert-box');
+    const btn = document.getElementById('transfer-btn');
+    const toAccountId = parseInt(toInput.value);
+    const amount = parseFloat(amtInput.value);
+    const description = document.getElementById('description').value.trim();
+
+    if (!toAccountId || isNaN(toAccountId)) return showAlert('alert-box', 'Enter a valid account number.');
+    if (!amount || amount <= 0) return showAlert('alert-box', 'Enter a valid amount greater than 0.' ); if (amount>
+        myBalance) return showAlert('alert-box', `Insufficient funds. Your balance is ${formatCurrency(myBalance)}.`);
+
+        setLoading(btn, true);
+        try {
+        const result = await API.post('/api/transaction', { toAccountId, amount, description });
+        showToast(result.message, 'success');
+        myBalance = result.newBalance;
+        document.getElementById('current-balance').textContent = formatCurrency(myBalance);
+        document.getElementById('transfer-form').reset();
+        preview.classList.add('hidden');
+        } catch (err) {
+        showAlert('alert-box', err.message);
+        } finally {
+        setLoading(btn, false);
+        }
+        });
+        })();
+        </script>
+</body>
+
+</html>
