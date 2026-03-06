@@ -2,139 +2,216 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dashboard – SecureBank</title>
-    <meta name="description" content="Your SecureBank dashboard." />
-    <link rel="stylesheet" href="/css/styles.css" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard – SecureBank</title>
+<meta name="description" content="Your SecureBank dashboard." />
+<link rel="stylesheet" href="/css/styles.css" />
 </head>
 
 <body>
-    <div id="toast-container" class="toast-container"></div>
 
-    <!-- Mobile Header -->
-    <div class="mobile-header">
-        <button class="hamburger" id="hamburger-btn">☰</button>
-        <strong>SecureBank</strong>
-        <span></span>
-    </div>
+<div id="toast-container" class="toast-container"></div>
 
-    <div class="app-wrapper">
-        <!-- Sidebar -->
-        <aside class="sidebar" id="sidebar">
-            <div class="sidebar-logo">
-                <div class="logo-icon">S</div>
-                <div>
-                    <div class="logo-text">SecureBank</div>
-                    <div class="logo-sub">Digital Banking</div>
-                </div>
-            </div>
-            <nav class="sidebar-nav" id="sidebar-nav">
-                <a class="nav-item" data-page="dashboard" href="/dashboard.html">
-                    <span class="nav-icon">🏠</span> Dashboard
-                </a>
-                <a class="nav-item" data-page="account" href="/account.html">
-                    <span class="nav-icon">🏦</span> Account
-                </a>
-                <a class="nav-item" data-page="transactions" href="/transactions.html">
-                    <span class="nav-icon">📋</span> Transactions
-                </a>
-                <a class="nav-item" data-page="transfer" href="/transfer.html">
-                    <span class="nav-icon">💸</span> Transfer
-                </a>
-                <span class="nav-label">Admin</span>
-                <a class="nav-item admin-link" data-page="admin" href="/admin.html" id="admin-nav-link"
-                    style="display:none">
-                    <span class="nav-icon">⚙️</span> Admin Panel
-                </a>
-            </nav>
-            <div class="sidebar-footer">
-                <div class="user-pill" id="user-pill">
-                    <div class="user-avatar" id="nav-avatar">?</div>
-                    <div class="user-info">
-                        <div class="user-name" id="nav-username">Loading…</div>
-                        <div class="user-role" id="nav-role"></div>
-                    </div>
-                </div>
-                <button class="logout-btn" id="logout-btn">🚪 Sign Out</button>
-            </div>
-        </aside>
+<!-- Mobile Header -->
+<div class="mobile-header">
+<button class="hamburger" id="hamburger-btn">☰</button>
+<strong>SecureBank</strong>
+<span></span>
+</div>
 
-        <main class="main-content fade-in">
-            <div class="page-header">
-                <div>
-                    <h1>Good morning, <span id="greeting-name">…</span> 👋</h1>
-                    <p>Here's an overview of your finances</p>
-                </div>
-            </div>
+<div class="app-wrapper">
 
-            <!-- Balance Card -->
-            <div class="card balance-card mb-4" style="margin-bottom:24px">
-                <div class="card-title">Total Balance</div>
-                <div class="balance-amount" id="balance-display">—</div>
-                <div class="balance-label">Account #<span id="acct-id-display">—</span></div>
-            </div>
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
 
-            <!-- Stats -->
-            <div class="card-grid" id="stats-grid">
-                <div class="card stat-card">
-                    <div class="card-header">
-                        <span class="card-title">Total Sent</span>
-                        <span class="stat-icon">📤</span>
-                    </div>
-                    <div class="stat-value" id="total-sent">—</div>
-                    <div class="stat-label">This account</div>
-                </div>
-                <div class="card stat-card">
-                    <div class="card-header">
-                        <span class="card-title">Total Received</span>
-                        <span class="stat-icon">📥</span>
-                    </div>
-                    <div class="stat-value" id="total-received">—</div>
-                    <div class="stat-label">This account</div>
-                </div>
-                <div class="card stat-card">
-                    <div class="card-header">
-                        <span class="card-title">Transactions</span>
-                        <span class="stat-icon">📊</span>
-                    </div>
-                    <div class="stat-value" id="tx-count">—</div>
-                    <div class="stat-label">Total</div>
-                </div>
-            </div>
+<div class="sidebar-logo">
+<div class="logo-icon">S</div>
+<div>
+<div class="logo-text">SecureBank</div>
+<div class="logo-sub">Digital Banking</div>
+</div>
+</div>
 
-            <!-- Quick Actions -->
-            <h2 style="font-size:16px;font-weight:700;margin-bottom:14px">Quick Actions</h2>
-            <div class="quick-actions">
-                <a class="quick-action" href="/transfer.html">
-                    <span class="qa-icon">💸</span>
-                    <span class="qa-label">Transfer</span>
-                </a>
-                <a class="quick-action" href="/transactions.html">
-                    <span class="qa-icon">📋</span>
-                    <span class="qa-label">History</span>
-                </a>
-                <a class="quick-action" href="/account.html">
-                    <span class="qa-icon">🏦</span>
-                    <span class="qa-label">Account</span>
-                </a>
-            </div>
+<nav class="sidebar-nav" id="sidebar-nav">
 
-            <!-- Recent Transactions -->
-            <div class="card" style="margin-top:8px">
-                <div class="card-header">
-                    <span class="card-title">Recent Transactions</span>
-                    <a href="/transactions.html" class="text-sm" style="color:var(--color-primary)">View all →</a>
-                </div>
-                <div id="recent-tx-body">
-                    <div class="skeleton skeleton-card"></div>
-                </div>
-            </div>
-        </main>
-    </div>
+<a class="nav-item" data-page="dashboard" href="/dashboard.html">
+<span class="nav-icon">🏠</span> Dashboard
+</a>
 
-    <script src="/js/api.js"></script>
-    <script src="/js/dashboard.js"></script>
+<a class="nav-item" data-page="account" href="/account.html">
+<span class="nav-icon">🏦</span> Account
+</a>
+
+<a class="nav-item" data-page="transactions" href="/transactions.html">
+<span class="nav-icon">📋</span> Transactions
+</a>
+
+<a class="nav-item" data-page="transfer" href="/transfer.html">
+<span class="nav-icon">💸</span> Transfer
+</a>
+
+<span class="nav-label">Admin</span>
+
+<a class="nav-item admin-link"
+data-page="admin"
+href="/admin.html"
+id="admin-nav-link"
+style="display:none">
+
+<span class="nav-icon">⚙️</span> Admin Panel
+</a>
+
+</nav>
+
+<div class="sidebar-footer">
+
+<div class="user-pill" id="user-pill">
+
+<div class="user-avatar" id="nav-avatar">?</div>
+
+<div class="user-info">
+<div class="user-name" id="nav-username">Loading…</div>
+<div class="user-role" id="nav-role"></div>
+</div>
+
+</div>
+
+<button class="logout-btn" id="logout-btn">🚪 Sign Out</button>
+
+</div>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<main class="main-content fade-in">
+
+<div class="page-header">
+
+<div>
+<h1>
+<span id="greeting-text">Hello</span>,
+<span id="greeting-name">User</span>
+</h1>
+
+<p>Here's an overview of your finances</p>
+</div>
+
+</div>
+
+<!-- Balance Card -->
+
+<div class="card balance-card mb-4" style="margin-bottom:24px">
+
+<div class="card-title">Total Balance</div>
+
+<div class="balance-amount" id="balance-display">—</div>
+
+<div class="balance-label">
+Account #<span id="acct-id-display">—</span>
+</div>
+
+</div>
+
+<!-- Stats -->
+
+<div class="card-grid" id="stats-grid">
+
+<div class="card stat-card">
+
+<div class="card-header">
+<span class="card-title">Total Sent</span>
+<span class="stat-icon"></span>
+</div>
+
+<div class="stat-value" id="total-sent">—</div>
+
+<div class="stat-label">This account</div>
+
+</div>
+
+<div class="card stat-card">
+
+<div class="card-header">
+<span class="card-title">Total Received</span>
+<span class="stat-icon"></span>
+</div>
+
+<div class="stat-value" id="total-received">—</div>
+
+<div class="stat-label">This account</div>
+
+</div>
+
+<div class="card stat-card">
+
+<div class="card-header">
+<span class="card-title">Transactions</span>
+<span class="stat-icon"></span>
+</div>
+
+<div class="stat-value" id="tx-count">—</div>
+
+<div class="stat-label">Total</div>
+
+</div>
+
+</div>
+
+<!-- Quick Actions -->
+
+<h2 style="font-size:16px;font-weight:700;margin-bottom:14px">
+Quick Actions
+</h2>
+
+<div class="quick-actions">
+
+<a class="quick-action" href="/transfer.html">
+<span class="qa-icon">💸</span>
+<span class="qa-label">Transfer</span>
+</a>
+
+<a class="quick-action" href="/transactions.html">
+<span class="qa-icon">📋</span>
+<span class="qa-label">History</span>
+</a>
+
+<a class="quick-action" href="/account.html">
+<span class="qa-icon">🏦</span>
+<span class="qa-label">Account</span>
+</a>
+
+</div>
+
+<!-- Recent Transactions -->
+
+<div class="card" style="margin-top:8px">
+
+<div class="card-header">
+
+<span class="card-title">Recent Transactions</span>
+
+<a href="/transactions.html"
+class="text-sm"
+style="color:var(--color-primary)">
+View all →
+</a>
+
+</div>
+
+<div id="recent-tx-body">
+<div class="skeleton skeleton-card"></div>
+</div>
+
+</div>
+
+</main>
+
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/dashboard.js"></script>
+
 </body>
-
 </html>

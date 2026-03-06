@@ -43,6 +43,20 @@ router.delete('/user/:id', async (req, res) => {
             return res.status(404).json({ error: 'User not found.' });
         }
 
+        // Fetch the user's account to get account_id for transaction cleanup
+        const account = await get('SELECT account_id FROM accounts WHERE user_id = ?', [userId]);
+
+        if (account) {
+            // Delete transactions referencing this account (no CASCADE on transactions table)
+            await run(
+                'DELETE FROM transactions WHERE sender_id = ? OR receiver_id = ?',
+                [account.account_id, account.account_id]
+            );
+            // Delete the account itself
+            await run('DELETE FROM accounts WHERE account_id = ?', [account.account_id]);
+        }
+
+        // Now safe to delete the user
         await run('DELETE FROM users WHERE id = ?', [userId]);
 
         return res.json({ message: `User "${user.username}" deleted successfully.` });
